@@ -31,7 +31,7 @@ find "$TARGET_HOME/.ssh" -type f -exec chmod 600 {} +
 chmod 700 "$TARGET_HOME/.claude"
 
 # Pre-onboard Claude Code to avoid onboarding prompts, which helps when using
-# a long-lived OAuth token. ~/.claude.json accumulates tokens and history at
+# a long-lived OAuth token. ~/.claude.json accumulates account state at
 # runtime, so it is generated here rather than tracked in the repo.
 if [ ! -f "$TARGET_HOME/.claude.json" ]; then
     echo '{"hasCompletedOnboarding":true}' > "$TARGET_HOME/.claude.json"

@@ -39,6 +39,8 @@ RUN bash /opt/quartermaster/scripts/apply-home.sh
 RUN bash /opt/quartermaster/scripts/install/20-tmux-plugins.sh
 RUN bash /opt/quartermaster/scripts/install/30-starship.sh
 RUN bash /opt/quartermaster/scripts/install/40-github-cli.sh
+RUN bash /opt/quartermaster/scripts/install/41-kubectl.sh
+RUN bash /opt/quartermaster/scripts/install/42-helm.sh
 RUN bash /opt/quartermaster/scripts/install/50-uv.sh
 RUN bash /opt/quartermaster/scripts/install/51-node.sh
 

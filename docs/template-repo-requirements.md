@@ -14,16 +14,26 @@ Per-repo by definition (it names the workspace). Minimum standard issue:
 {
     "name": "<app>",
     "image": "ghcr.io/fishslappedmayhem/devcontainer:base",
-    "initializeCommand": "docker pull ghcr.io/fishslappedmayhem/devcontainer:base",
-    "workspaceFolder": "/workspace",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
     "runArgs": ["--env-file", "${localWorkspaceFolder}/.env"],
     "remoteUser": "vscode",
     // Injects SSH keys from SSH_PRIVATE_KEY_* env vars; no-ops when unset.
-    // Guarded so containers from older image builds still start.
-    "postCreateCommand": "bash -lc 'command -v ssh-runtime-keys > /dev/null && ssh-runtime-keys || true'"
+    // Skipped on image builds too old to have it; a real failure is reported.
+    "postCreateCommand": "if command -v ssh-runtime-keys > /dev/null; then ssh-runtime-keys; fi"
 }
 ```
+
+Container tools reuse a local copy of `:base` until told otherwise. Pull it
+again (`docker pull` or `podman pull`) to get a newer image. This is not an
+`initializeCommand` because that would tie every project to one tool.
+
+Do not set `workspaceFolder` or `workspaceMount`. The default,
+`/workspaces/<name>`, is unique per project. Claude Code files its history by
+path, so projects that share a path and a `~/.claude` also share a history.
+
+Do not mount the host's Docker socket: it hands the container control of the
+host, and in a cluster there is nothing to mount. A project that builds images
+may add the `docker-in-docker` feature, which needs a privileged pod when run
+in a cluster. `kubectl` and Helm are already in the image.
 
 ## 2. `.env.example` (and a gitignored `.env`)
 

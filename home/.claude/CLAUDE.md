@@ -5,8 +5,8 @@ Centrally managed global memory for Claude Code, issued to every environment
 by the Quartermaster. Project-specific instructions belong in each project's
 own CLAUDE.md, not here.
 
-Credentials never live in this directory: ~/.claude.json (OAuth tokens,
-history) is generated at install time by apply-home.sh and is not tracked.
+This repo's home/.claude never contains credentials, but a running ~/.claude
+does: on Linux, Claude Code keeps its login in ~/.claude/.credentials.json.
 -->
 
 - Prefer `uv` for Python dependency and environment management.
