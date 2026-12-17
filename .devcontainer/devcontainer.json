@@ -3,10 +3,10 @@
 {
 	"name": "Devcontainer Devcontainer",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "ghcr.io/fish-slapped-mayhem/devcontainer:base",
+	"image": "ghcr.io/fishslappedmayhem/devcontainer:base",
 	
 	// Always pull the latest image from the registry before starting the container
-	"initializeCommand": "docker pull ghcr.io/fish-slapped-mayhem/devcontainer:base",
+	"initializeCommand": "docker pull ghcr.io/fishslappedmayhem/devcontainer:base",
 
 	// Materialize SSH private keys from SSH_PRIVATE_KEY_* env vars (delivered
 	// via the --env-file runArg below). Baked into the image; no-ops when the
