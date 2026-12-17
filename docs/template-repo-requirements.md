@@ -13,8 +13,8 @@ Per-repo by definition (it names the workspace). Minimum standard issue:
 ```jsonc
 {
     "name": "<app>",
-    "image": "ghcr.io/fish-slapped-mayhem/devcontainer:base",
-    "initializeCommand": "docker pull ghcr.io/fish-slapped-mayhem/devcontainer:base",
+    "image": "ghcr.io/fishslappedmayhem/devcontainer:base",
+    "initializeCommand": "docker pull ghcr.io/fishslappedmayhem/devcontainer:base",
     "workspaceFolder": "/workspace",
     "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
     "runArgs": ["--env-file", "${localWorkspaceFolder}/.env"],
