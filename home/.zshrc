@@ -296,11 +296,12 @@ autoload -U +X bashcompinit && bashcompinit
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # If GITHUB_TOKEN isn't already exported (e.g. --env-file didn't fire or the container was
-# started outside Dev Containers), fall back to sourcing the workspace .env directly.
+# started outside Dev Containers), fall back to sourcing .env from the folder the shell starts
+# in, which is normally the workspace.
 # `set -a` auto-exports every variable assigned until `set +a`, making them true env vars.
-if [[ -z "$GITHUB_TOKEN" && -f "/workspace/.env" ]]; then
+if [[ -z "$GITHUB_TOKEN" && -f "$PWD/.env" ]]; then
     set -a
-    source /workspace/.env
+    source "$PWD/.env"
     set +a
 fi
 

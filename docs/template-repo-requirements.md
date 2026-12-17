@@ -15,8 +15,6 @@ Per-repo by definition (it names the workspace). Minimum standard issue:
     "name": "<app>",
     "image": "ghcr.io/fishslappedmayhem/devcontainer:base",
     "initializeCommand": "docker pull ghcr.io/fishslappedmayhem/devcontainer:base",
-    "workspaceFolder": "/workspace",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
     "runArgs": ["--env-file", "${localWorkspaceFolder}/.env"],
     "remoteUser": "vscode",
     // Injects SSH keys from SSH_PRIVATE_KEY_* env vars; no-ops when unset.
@@ -24,6 +22,15 @@ Per-repo by definition (it names the workspace). Minimum standard issue:
     "postCreateCommand": "bash -lc 'command -v ssh-runtime-keys > /dev/null && ssh-runtime-keys || true'"
 }
 ```
+
+Do not set `workspaceFolder` or `workspaceMount`. The default,
+`/workspaces/<name>`, is unique per project. Claude Code files its history by
+path, so projects that share a path and a `~/.claude` also share a history.
+
+Do not mount the host's Docker socket: it hands the container control of the
+host, and in a cluster there is nothing to mount. A project that builds images
+may add the `docker-in-docker` feature, which needs a privileged pod when run
+in a cluster. `kubectl` and Helm are already in the image.
 
 ## 2. `.env.example` (and a gitignored `.env`)
 

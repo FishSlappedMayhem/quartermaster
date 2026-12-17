@@ -14,9 +14,7 @@
 	// (Guarded so containers built from images predating ssh-runtime-keys still start.)
 	"postCreateCommand": "bash -lc 'command -v ssh-runtime-keys > /dev/null && ssh-runtime-keys || true'",
 
-	// Use a named volume instead of your host folder
-	"workspaceFolder": "/workspace",
-	"workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+	// No workspaceFolder: the default, /workspaces/<name>, is unique per project.
 	"runArgs": [
 		"--env-file",
 		"${localWorkspaceFolder}/.env"
@@ -54,6 +52,7 @@
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	"remoteUser": "vscode",
+	// This repo builds images, so it needs Docker. Most projects do not.
 	"features": {
 		"ghcr.io/devcontainers/features/docker-in-docker:2": {
 			"moby": true,
@@ -61,11 +60,6 @@
 			"disableIp6tables": true,
 			"version": "latest",
 			"dockerDashComposeVersion": "v2"
-		},
-		"ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
-			"version": "latest",
-			"helm": "latest",
-			"minikube": "latest"
 		}
 	}
 }
