@@ -295,21 +295,6 @@ autoload -U +X bashcompinit && bashcompinit
 # Load nvm bash completion if it exists
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# If GITHUB_TOKEN isn't already exported (e.g. --env-file didn't fire or the container was
-# started outside Dev Containers), fall back to sourcing .env from the folder the shell starts
-# in, which is normally the workspace.
-# `set -a` auto-exports every variable assigned until `set +a`, making them true env vars.
-if [[ -z "$GITHUB_TOKEN" && -f "$PWD/.env" ]]; then
-    set -a
-    source "$PWD/.env"
-    set +a
-fi
-
-# Load gh copilot shell aliases only when a token is available; otherwise skip silently.
-if [[ -n "$GITHUB_TOKEN" ]]; then
-    eval "$(gh copilot alias -- zsh 2>/dev/null)"
-fi
-
 # Override the default ssh command to set a universally safe TERM and to rename tmux windows
 # when connecting to a new host.
 ssh() {
@@ -417,6 +402,12 @@ setopt ALIASES # Enables alias expansion for command lines.
 # Load and run Oh My Zsh
 source $ZSH/oh-my-zsh.sh
 eval "$(starship init zsh)"     # Must be after OMZ source
+
+# Load gh copilot shell aliases only when a token is available; otherwise skip silently.
+# Must be after OMZ source, whose dotenv plugin loads the workspace's .env.
+if [[ -n "$GITHUB_TOKEN" ]]; then
+    eval "$(gh copilot alias -- zsh 2>/dev/null)"
+fi
 
 # If tmux is installed and we're not already in a tmux session, attach to the most recently
 # used detached session or start a new one.

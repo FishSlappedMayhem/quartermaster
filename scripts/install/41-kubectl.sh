@@ -10,7 +10,7 @@ fi
 
 url="https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/$(dpkg --print-architecture)/kubectl"
 tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
 curl -fsSL "$url" -o "$tmp"
 echo "$(curl -fsSL "$url.sha256")  $tmp" | sha256sum --check --quiet
 install -m 755 "$tmp" /usr/local/bin/kubectl
-rm "$tmp"
